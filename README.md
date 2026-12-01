@@ -21,7 +21,7 @@ The agent keeps using the tools Hermes already has; you choose Oxylabs as the ba
 ## Requirements
 
 - Hermes Agent 0.23.1 or later.
-- An Oxylabs Web API key. Get one in the [Oxylabs dashboard](https://dashboard.oxylabs.io/).
+- An Oxylabs Web API key. Get one in the [Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=hermes-oxylabs-web-api&groupid=877).
 
 ## Set up
 
