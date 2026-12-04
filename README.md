@@ -1,6 +1,6 @@
 # Oxylabs Web API for Hermes Agent
 
-[![Web API](https://github.com/oxylabs/hermes-oxylabs-web-api/blob/main/Web%20API%20for%20Hermes%20Agent.png)](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=hermes-oxylabs-web-api&utm_campaign=banner&groupid=877)
+[![Web API](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/banners/166-hermes-web-api.png)](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=hermes-oxylabs-web-api&utm_campaign=banner&groupid=877)
 
 <p align="left">
   <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=hermes-oxylabs-web-api&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
