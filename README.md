@@ -18,6 +18,32 @@ A [Hermes Agent](https://hermes-agent.nousresearch.com/) plugin that adds the [O
 
 The agent keeps using the tools Hermes already has; you choose Oxylabs as the backend.
 
+- [What does this plugin do?](#what-does-this-plugin-do)
+- [Requirements](#requirements)
+- [Set up](#set-up)
+- [Settings](#settings)
+- [Your data](#your-data)
+- [Update or remove](#update-or-remove)
+- [Troubleshooting](#troubleshooting)
+- [Install from PyPI](#install-from-pypi)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+- [Development](#development)
+- [License](#license)
+
+## What does this plugin do?
+
+Hermes Agent ships with `web_search` and `web_extract`, and lets you pick which backend serves them.
+This plugin registers Oxylabs as that backend.
+
+Your agents and prompts stay the same: they keep calling those two tools. What changes is where the
+request goes. Each search and each page read is made by the Oxylabs Web API, from a residential
+proxy in the country you choose, with CAPTCHAs and JavaScript rendering handled, so pages that
+return a block page or an empty shell to a plain HTTP client come back as Markdown.
+
 ## Requirements
 
 - Hermes Agent 0.23.1 or later.
@@ -104,6 +130,93 @@ hermes plugins enable oxylabs-web-api
 ```
 
 `hermes plugins update` and `remove` don't manage a PyPI install; upgrade or uninstall it with the same tool.
+
+## Practical use cases
+
+| Use case | How the tools are used |
+| --- | --- |
+| Research agents with citations | `web_search` finds sources, `web_extract` reads them, and the agent answers with the URLs it used |
+| Reading sites that block agents | `web_extract` returns Markdown from pages that refuse a plain HTTP client |
+| JavaScript-heavy apps and docs | `render_js` loads the page in a browser first, so single-page sites return content |
+| Localized market research | `location` makes the search return what users in that country see, not what your machine sees |
+| Price and availability checks | Product pages read from the target market, with the prices shown there |
+| Competitor and brand monitoring | A recurring session searches a brand or category and reads the pages that changed |
+| Lead enrichment | The agent searches for a company, then reads its site for the details your CRM is missing |
+
+## Why choose Oxylabs?
+
+- **Gets through anti-bot defenses:** CAPTCHA handling, JavaScript rendering and AI-driven
+  fingerprinting are included, so `web_extract` returns content instead of a block page.
+- **Built-in proxy management:** a 177M+ rotating proxy pool across 195 countries, with no IPs for
+  you to rotate or retire.
+- **Agent-ready output:** Markdown that drops straight into the model's context.
+- **No change to your agents:** Hermes's own `web_search` and `web_extract` keep working as they
+  are; only the backend behind them changes.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see
+  [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=hermes-oxylabs-web-api&groupid=877).
+- **One key, many frameworks:** the same Web API key works in Hermes, MCP clients, LangChain, the
+  Vercel AI SDK and plain HTTP.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry.
+Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Do I have to change my agents or prompts?
+
+No. The plugin sits behind Hermes's built-in `web_search` and `web_extract`, so agents call the same
+tools. You switch backends with `hermes config set web.search_backend oxylabs`.
+
+### Can I use Oxylabs for search only, or for extraction only?
+
+Yes. The two settings are separate: set `web.search_backend`, `web.extract_backend`, or both.
+
+### Where is the API key stored?
+
+In Hermes — either entered during install, through `hermes tools`, or in your profile's `.env` file.
+The plugin reads it through Hermes and never includes it in results or error messages.
+
+### A page comes back nearly empty — what should I change?
+
+Turn on `render_js`. The page is then loaded in a browser before it is extracted. It is slower and
+uses more credits, so leave it off for pages that do not need it.
+
+### Why do slow pages still return in time?
+
+Slow pages are queued on the asynchronous Web API and polled. Each page gets up to 110 seconds, just
+inside Hermes's 120-second extract timeout, so the tool answers rather than timing out.
+
+### Can I install it without the Hermes catalog?
+
+Yes. Install the latest commit with `hermes plugins install oxylabs/hermes-oxylabs-web-api --enable`,
+or install the PyPI package into the interpreter that runs Hermes — see
+[Install from PyPI](#install-from-pypi).
+
+### Is web scraping legal?
+
+Scraping publicly available data is generally allowed, but the answer depends on your jurisdiction,
+the type of data you collect and how you use it. Respect each site's terms, avoid personal data and
+get legal advice for your specific project.
+
+## Learn more
+
+- [Oxylabs Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=hermes-oxylabs-web-api&groupid=877) — all endpoints, parameters and request samples.
+- [Web API pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=hermes-oxylabs-web-api&groupid=877)
+- [hermes-oxylabs-web-api on PyPI](https://pypi.org/project/hermes-oxylabs-web-api/)
+- [All Oxylabs integrations](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=hermes-oxylabs-web-api&groupid=877)
+
+Other AI agent integrations: [Oxylabs MCP server](https://github.com/oxylabs/oxylabs-mcp), [Web API MCP server](https://github.com/oxylabs/web-api-mcp), [Oxylabs Web API for OpenClaw](https://github.com/oxylabs/openclaw-oxylabs-web-api), [Oxylabs Web API for Dify](https://github.com/oxylabs/dify-oxylabs-web-api), [Oxylabs tools for the Vercel AI SDK](https://github.com/oxylabs/oxylabs-ai-sdk), [Oxylabs for LangChain](https://github.com/oxylabs/langchain-oxylabs), [Oxylabs Agent Skills](https://github.com/oxylabs/agent-skills)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io),
+through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=hermes-oxylabs-web-api&groupid=877),
+or join our [Discord community](https://discord.gg/Pds3gBmKMH). Bugs and feature requests for this
+plugin belong in [GitHub issues](https://github.com/oxylabs/hermes-oxylabs-web-api/issues). You can
+also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on
+[GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account
+manager.
 
 ## Development
 
