@@ -14,7 +14,7 @@
 A [Hermes Agent](https://hermes-agent.nousresearch.com/) plugin that adds the [Oxylabs Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=hermes-oxylabs-web-api&groupid=877) as a provider for Hermes's built-in `web_search` and `web_extract` tools.
 
 - **web_search**: Google results with titles, URLs and a short outline of each page. Set a country to see results as users in that country do.
-- **web_extract**: any page as Markdown, including JavaScript-heavy pages (turn on JavaScript rendering) and pages that block plain HTTP clients.
+- **web_extract**: any page as Markdown, including JavaScript-heavy pages (turn on JavaScript rendering) and pages that plain HTTP clients can't load reliably.
 
 The agent keeps using the tools Hermes already has; you choose Oxylabs as the backend.
 
@@ -42,7 +42,7 @@ This plugin registers Oxylabs as that backend.
 Your agents and prompts stay the same: they keep calling those two tools. What changes is where the
 request goes. Each search and each page read is made by the Oxylabs Web API, from a residential
 proxy in the country you choose, with CAPTCHAs and JavaScript rendering handled, so pages that
-return a block page or an empty shell to a plain HTTP client come back as Markdown.
+come back empty or incomplete to a plain HTTP client come back as Markdown.
 
 ## Requirements
 
@@ -136,7 +136,7 @@ hermes plugins enable oxylabs-web-api
 | Use case | How the tools are used |
 | --- | --- |
 | Research agents with citations | `web_search` finds sources, `web_extract` reads them, and the agent answers with the URLs it used |
-| Reading sites that block agents | `web_extract` returns Markdown from pages that refuse a plain HTTP client |
+| Reading complex pages | `web_extract` returns Markdown from pages that plain HTTP clients can't load reliably |
 | JavaScript-heavy apps and docs | `render_js` loads the page in a browser first, so single-page sites return content |
 | Localized market research | `location` makes the search return what users in that country see, not what your machine sees |
 | Price and availability checks | Product pages read from the target market, with the prices shown there |
@@ -145,8 +145,8 @@ hermes plugins enable oxylabs-web-api
 
 ## Why choose Oxylabs?
 
-- **Gets through anti-bot defenses:** CAPTCHA handling, JavaScript rendering and AI-driven
-  fingerprinting are included, so `web_extract` returns content instead of a block page.
+- **Improves web access reliability:** CAPTCHA handling, JavaScript rendering and browser
+  parameter configuration included, so `web_extract` returns the page's content.
 - **Built-in proxy management:** a 177M+ rotating proxy pool across 195 countries, with no IPs for
   you to rotate or retire.
 - **Agent-ready output:** Markdown that drops straight into the model's context.
