@@ -138,6 +138,6 @@ class OxylabsWebSearchProvider(WebSearchProvider):
         return {
             "name": "Oxylabs Web API",
             "badge": "paid",
-            "tag": "Google search and page extraction, including JavaScript-heavy and bot-protected pages.",
+            "tag": "Google search and page extraction, including JavaScript-heavy and complex pages.",
             "env_vars": [{"key": API_KEY_ENV, "prompt": "Oxylabs Web API key", "url": SIGNUP_URL}],
         }

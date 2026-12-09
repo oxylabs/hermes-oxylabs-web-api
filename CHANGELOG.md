@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Wording in the README, the plugin description and the provider tag, following Oxylabs' external communication guidelines. No code changes.
+
 ## 0.1.1
 
 - The plugin is in the Hermes plugin catalog: install it with `hermes plugins install oxylabs-web-api`. No code changes.
